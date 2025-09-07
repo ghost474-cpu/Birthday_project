@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Happy birthday</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      font-family: "Cairo", sans-serif;
+      background: #111;
+      color: white;
+      user-select: none;
+    }
+    #welcome {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+    #welcome input {
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      margin: 10px;
+      text-align: center;
+    }
+    #welcome button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4081;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #welcome button:hover {
+      background: #e91e63;
+    }
+    #message {
+      margin-top: 20%;
+      font-size: 40px;
+      font-weight: bold;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.5);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      background: red;
+      opacity: 0.8;
+      animation: float 6s linear infinite;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: inherit;
+      border-radius: 50%;
+    }
+  .balloon::before {
+    content: "";
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 50px;
+    background: #fff;
+    opacity: 0.6;
+  }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-110vh); }
+    }
+  </style>
+</head>
+<body>
+  <div id="welcome">
+    <h2>Put your name here🎉</h2>
+    <input type="text" id="username" placeholder="Your name">
+    <button onclick="start()">Start</button>
+  </div>
+  <h1 id="message"></h1>
+  <audio id="song" src="Happy birthday.mp3"></audio>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function start() {
+      const name = document.getElementById("username").value;
+      if (!name) return alert("Please enter your name");
+      document.getElementById("welcome").style.display = "none";
+      document.getElementById("song").play();
+      document.getElementById("message").innerText = "🎂 Happy Birthday " + name + " 🎂";
+      setInterval(() => {
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 1 }
+        });
+      }, 2000);
+      for (let i = 0; i < 20; i++) {
+        let balloon = document.createElement("div");
+        balloon.classList.add("balloon");
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+        balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(balloon);
+      }
+  const song = document.getElementById("song");
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      song.pause();
+    }
+    else {
+      song.play();
+    }
+  });
+    }
+  </script>
+</body>
+</html>
